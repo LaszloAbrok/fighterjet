@@ -37,3 +37,7 @@ bool GameObject::isOutOfWindow() const{
         return false;
     }
 }
+
+Hostility GameObject::getHostility() const{
+    return hostility_;
+}

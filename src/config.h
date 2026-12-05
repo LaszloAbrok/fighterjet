@@ -1,11 +1,20 @@
 #pragma once
 #include "raylib.h"
 #include <string.h>
+#include "raymath.h"
 
 namespace cfg{
     inline constexpr int screen_width = 600;
     inline constexpr int screen_height = 800;
     inline constexpr int target_fps = 60;
     inline constexpr char const* window_title = "Fighterjet game"; 
-    inline constexpr int out_of_screen_margin = 50;   
+    inline constexpr int out_of_screen_margin = 50;
+    inline constexpr Vector2 bullet_size{4.0f, 12.0f};
+    inline constexpr int bullet_health_points = 1;
+    inline constexpr Vector2 player_size{40.0f, 40.0f};
+    inline constexpr float player_velocity = 300.0f;
+    inline constexpr float fire_cooldown = 0.2f;
+    inline constexpr float player_bullet_speed = 500.0f;
+    inline constexpr int player_health_points = 3;
+    inline constexpr float player_bottom_margin = 20.0f;
 }
