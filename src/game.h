@@ -11,19 +11,8 @@ class Game{
 
     public:
 
-    Game(): window_{ Window(cfg::screen_width, cfg::screen_height, cfg::target_fps, cfg::window_title)}{
+    Game();
 
-    }
-
-    void run(){
-        
-        while(!WindowShouldClose()){
-            float dt = GetFrameTime();
-            BeginDrawing();
-            ClearBackground(BEIGE);
-            EndDrawing();
-        }
-        
-    }
+    void run();
 
 };
