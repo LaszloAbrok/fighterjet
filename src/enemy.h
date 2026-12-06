@@ -24,6 +24,7 @@ class Enemy: public GameObject{
     float time_;
     int points_;
     Color color_;
+    float fire_cooldown;
 
     public:
     Enemy(Vector2 position, EnemyStats const& stats, Behavior behavior);

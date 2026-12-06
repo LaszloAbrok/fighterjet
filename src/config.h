@@ -26,4 +26,6 @@ namespace cfg{
     inline constexpr char const* default_level_file_path = "resources/levels/level_test.csv";
     inline constexpr Vector2 powerup_size{25.0f, 25.0f};
     inline constexpr float powerup_speed = 100.0;
+    inline constexpr float enemy_fire_cooldown = 1.5;
+    inline constexpr float enemy_bullet_speed = 280;
 }

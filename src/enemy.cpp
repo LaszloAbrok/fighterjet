@@ -1,17 +1,28 @@
 #include "enemy.h"
 #include "player.h"
+#include "bullet.h"
 #include <utility>
 
 Enemy::Enemy(Vector2 position, EnemyStats const& stats, Behavior behavior): GameObject{position, stats.size_, stats.healtpoints_, Hostility::Enemy},
     behavior_{std::move(behavior)},
     time_{0.0f},
     points_{stats.points},
-    color_{stats.color_}
+    color_{stats.color_},
+    fire_cooldown{cfg::enemy_fire_cooldown}
 {}
 
-void Enemy::update(float dt, Creator const&) {
+void Enemy::update(float dt, Creator const& creator) {
     time_ +=dt;
     position_ += behavior_(time_) * dt;
+    fire_cooldown-=dt;
+    if(fire_cooldown <= 0){
+        Vector2 firing_position{
+            position_.x + size_.x/2,
+            position_.y + size_.y/2
+        };
+        creator(std::make_unique<Bullet>(firing_position, Vector2{0.0f, cfg::enemy_bullet_speed}, Hostility::Enemy));
+        fire_cooldown = cfg::enemy_fire_cooldown;
+    }
 }
 
 void Enemy::draw() const {
