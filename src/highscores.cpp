@@ -10,6 +10,7 @@ std::vector<HighScoreEntry> loadHighScores(std::string const& path){
 
     // if(!file) throw std::runtime_error("Could not open the leaderboard.");
     if(!file) return scores; // no exceipton so it won't shut down
+    // There is no leaderboard at the start
 
     std::string line;
     std::getline(file, line);
@@ -18,7 +19,7 @@ std::vector<HighScoreEntry> loadHighScores(std::string const& path){
         if(line.empty()){
             continue;
         }
-
+        // Same stream based prcoessing and exception handling as in level handling
         std::istringstream iss(line);
         HighScoreEntry entry;
         std::string score;

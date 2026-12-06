@@ -45,3 +45,12 @@ Hostility GameObject::getHostility() const{
 int GameObject::getHealthPoints() const{
     return health_points_;
 }
+
+bool GameObject::isHostileTo(GameObject const& other) const{
+
+    if(((hostility_ == Hostility::Player) && (other.getHostility() == Hostility::Enemy)) || ((hostility_ == Hostility::Enemy) && (other.getHostility() == Hostility::Player))){
+        return true;
+    }
+    
+    return false;
+}

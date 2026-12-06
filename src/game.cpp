@@ -30,6 +30,9 @@ Game::Game(std::string const& level_file): window_{
     // creator_(std::make_unique<Enemy>(Vector2{200.0f, -40.0f}, getEnemystats("fighter"), makeBehavior("dive")));
     //creator_(std::make_unique<Enemy>(Vector2{400.0f, -40.0f}, getEnemystats("bomber"), makeBehavior("sin")));
 
+
+    // using move ctor
+    // The temp. texture is moved into the map using the move constructor
     textures_.emplace("fighter", GameTexture{cfg::texture_dir_fighter});
     textures_.emplace("bomber", GameTexture{cfg::texture_dir_bomber});
     textures_.emplace("powerup", GameTexture{cfg::texture_dir_powerup});
@@ -42,7 +45,7 @@ void Game::updateAll(float dt){
     }
 }
 
-
+// The uniqe potr can not be copied, so it is moved
 void Game::addPendings(){
     objects_.insert(objects_.end(),
     std::make_move_iterator(pendings_.begin()),
@@ -62,6 +65,7 @@ void Game::removeDead(){
     objects_.end());
 }
 
+// Game loop
 void Game::run(){
 
     while(!WindowShouldClose()){
@@ -114,6 +118,9 @@ void Game::collideWithPlayer(){
     }
 }
 
+// Collision detection
+// Each pair is examined once, the collison damage rule is determined by
+// the "isHostileTo" aka "Tell don't ask!"
 void Game::collideObjects(){
     for(std::size_t i=0; i<objects_.size(); i++){
         for(std::size_t j = i+1; j< objects_.size(); j++){
@@ -124,11 +131,7 @@ void Game::collideObjects(){
                 continue;
             }
 
-            bool opposite = 
-            (a.getHostility() == Hostility::Player && b.getHostility() == Hostility::Enemy) ||
-            (a.getHostility() == Hostility::Enemy && b.getHostility() == Hostility::Player);            
-
-            if(opposite && CheckCollisionRecs(a.bounding(), b.bounding())){
+            if(a.isHostileTo(b) && CheckCollisionRecs(a.bounding(), b.bounding())){
                 a.takeDamage(1);
                 b.takeDamage(1);
             }
@@ -153,7 +156,9 @@ void Game::addScore(){
 
     score_+=accumulation;
 }
-
+// Factory
+// It decides which objects to create using the level/map file
+// Multiple waves may start within a single frame
 void Game::createWaves(float dt){
     level_time_ += dt;
     while(next_wave_ < waves_.size() && waves_[next_wave_].time <= level_time_){
@@ -182,8 +187,8 @@ void Game::createWaves(float dt){
 
 bool Game::isGameOver() const{
     if(player_.isDead() ||
-    
     (next_wave_ == waves_.size() &&
+    // only true if there is no more enemy objects
         std::none_of(objects_.begin(), objects_.end(),
             [](std::unique_ptr<GameObject> const& object){
                 if(object->getHostility() == Hostility::Enemy){
@@ -224,6 +229,7 @@ void Game::drawEnd() const{
 void Game::readName(){
     int key = GetCharPressed();
     while(key > 0){
+        // Only allows letters and numbers
         if(std::isalnum(key) && player_name_.size() < 10){
             player_name_.push_back(static_cast<char>(key));          
         }
@@ -254,15 +260,16 @@ void Game::endGame(){
     HighScoreEntry new_entry{player_name_, score_};
     high_scores_.push_back(new_entry);    
     
-     std::sort(high_scores_.begin(), high_scores_.end(),
-     [](HighScoreEntry const& a, HighScoreEntry const& b){
+    // Descending order
+    std::sort(high_scores_.begin(), high_scores_.end(),
+        [](HighScoreEntry const& a, HighScoreEntry const& b){
         return a.score > b.score;
-     });
+    });
 
-     // Always storing the top 10
-     if(high_scores_.size() > 10){
+    // Always storing the top 10
+    if(high_scores_.size() > 10){
         high_scores_.resize(10);
-     }
+    }
 
-     persistScores(cfg::high_score_file_path, high_scores_);
+    persistScores(cfg::high_score_file_path, high_scores_);
 }

@@ -34,7 +34,7 @@ void Player::update(float dt, Creator const& create){
         float tip_y = position_.y - cfg::bullet_size.y;
         Vector2 tip{tip_x,tip_y};
         // create(std::make_unique<Bullet>(tip, Vector2{0.0f, -cfg::player_bullet_speed}, Hostility::Player));
-        weapon_(tip, create);
+        weapon_(tip, create); // weapon strategy
         cooldown_ = cfg::fire_cooldown;
     }
 }
@@ -49,6 +49,7 @@ void Player::draw() const{
    tex_.draw(position_);
 }
 
+// It chamges whem the power up is collected
 void Player::setWeapon(Weapon weapon){
     weapon_ = std::move(weapon);
 }

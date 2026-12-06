@@ -20,11 +20,11 @@ EnemyStats const& getEnemystats(std::string const& name);
 class Enemy: public GameObject{
     private:
     
-    Behavior behavior_;
+    Behavior behavior_; // Behavior is a strategy
     float time_;
     int points_;
     // Color color_;
-    GameTexture const& tex_;
+    GameTexture const& tex_; // Texture belongs to the game, enemy only uses it
     float fire_cooldown;
     
 

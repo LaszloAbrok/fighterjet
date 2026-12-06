@@ -3,7 +3,8 @@
 
 GameTexture::GameTexture(std::string const& path):
     tex_{LoadTexture(path.c_str())}
-{
+{   
+    // If the loading is unsuccessfull the object is not even created
     if(tex_.id == 0){
         throw std::runtime_error("Could not load texture from: " + path);
     }
@@ -22,7 +23,9 @@ tex_(other.tex_){
 }
 
 GameTexture& GameTexture::operator=(GameTexture&& other) noexcept{
-   if(this!=&other){
+   // Protection againsd self-assigmnet
+   // otherwise it could release its own texture
+    if(this!=&other){
         if(tex_.id!=0){
             UnloadTexture(tex_);
         }

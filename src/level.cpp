@@ -37,7 +37,7 @@ std::vector<EnemyWave> loadMap(std::string const& path){
         std::string t, cnt;
         EnemyWave wave;
 
-
+        // Splittting csv lines with commas
         if(!std::getline(iss, t, ',') ||
             !std::getline(iss, wave.type, ',') ||
             !std::getline(iss, cnt, ',') ||
@@ -46,6 +46,7 @@ std::vector<EnemyWave> loadMap(std::string const& path){
         }
 
         try{
+            // A numbered exception is made of the general exception
             wave.time = std::stof(t);
             wave.count = std::stoi(cnt);
         }catch(std::logic_error const&){

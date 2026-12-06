@@ -7,7 +7,7 @@ class Player: public GameObject{
     private:
     float cooldown_;
     Weapon weapon_;
-    GameTexture tex_;
+    GameTexture tex_; // The player owns its texture contrary to the others
 
     public:
     Player();

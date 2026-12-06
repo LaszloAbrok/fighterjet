@@ -15,17 +15,28 @@ class Game{
     
     private:
 
+    // RAII!
+    /*
+    Created in order which they are declared and destroyed in reverse.
+    The window is created first, textures only after that.
+    */
     Window window_;
+    // Shared textures
     std::map<std::string, GameTexture> textures_;
     Player player_;
+    // Heterogeneus collection with varios ingame elements
+    // Smart ptr automaticall releases 
     std::vector<std::unique_ptr<GameObject>> objects_;
+    // The objects_ vector can not be resized during iteration, thus newly appareing
+    // objects stays in the pending vector
     std::vector<std::unique_ptr<GameObject>> pendings_; // objects wait here till it is safe
-    Creator creator_;
+    Creator creator_; //std::move transfers ownership of the uniqe ptr
     int score_;
     std::vector<EnemyWave> waves_;
     std::size_t next_wave_;
     float level_time_;
 
+    // Simple state machine
     enum class State{
         Play,
         End,

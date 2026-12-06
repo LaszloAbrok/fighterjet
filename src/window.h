@@ -4,6 +4,7 @@
 #include "config.h"
 #include "stdexcept"
 
+// RAII
 class Window{
     private:
     
@@ -15,7 +16,7 @@ class Window{
     Window(int width, int height, int fps, char const* window_title);
 
     ~Window();
-
+    // 2 objects can't own the same window
     Window(Window const&) = delete;
     Window& operator=(Window const&) = delete;
 
