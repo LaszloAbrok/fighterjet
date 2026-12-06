@@ -5,6 +5,7 @@
 #include <vector>
 #include <memory>
 #include "player.h"
+#include "level.h"
 
 class Game{
     
@@ -16,6 +17,9 @@ class Game{
     std::vector<std::unique_ptr<GameObject>> pendings_; // objects wait here till it is safe
     Creator creator_;
     int score_;
+    std::vector<EnemyWave> waves_;
+    std::size_t next_wave_;
+    float level_time_;
 
     void updateAll(float dt);
     void draw() const;
@@ -24,10 +28,11 @@ class Game{
     void collideWithPlayer();
     void collideObjects();
     void addScore();
+    void createWaves(float dt);
 
     public:
 
-    Game();
+    Game(std::string const& level_file);
 
     void run();
 

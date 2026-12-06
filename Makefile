@@ -22,7 +22,7 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.cpp	|	$(OBJDIR)
 $(OBJDIR):
 	mkdir -p $@
 run: $(TARGET)
-	./$(TARGET)
+	./$(TARGET) resources/levels/level_test.csv
 
 
 clean:

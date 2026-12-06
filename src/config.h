@@ -23,4 +23,5 @@ namespace cfg{
     inline constexpr float dive_accel = 30.0f;
     inline constexpr Vector2 enemy_fighter_size{40.0f, 40.0f};
     inline constexpr Vector2 enemy_bomber_size{60.0f, 60.0f};
+    inline constexpr char const* default_level_file_path = "resources/levels/level_test.csv";
 }

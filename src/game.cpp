@@ -5,21 +5,25 @@
 #include <algorithm>
 #include <string>
 #include "enemy.h"
+#include "level.h"
 
-Game::Game(): window_{
+Game::Game(std::string const& level_file): window_{
     Window(cfg::screen_width,
     cfg::screen_height,
     cfg::target_fps,
     cfg::window_title)},
     creator_{[this](std::unique_ptr<GameObject> obj)
     {pendings_.push_back(std::move(obj));}},
-    score_{0}
+    score_{0},
+    waves_{loadMap(level_file)},
+    next_wave_{0},
+    level_time_{0.0f}
 {
 
     // Test
-    creator_(std::make_unique<Enemy>(Vector2{100.0f, -40.0f}, getEnemystats("fighter"), makeBehavior("straight")));
-    creator_(std::make_unique<Enemy>(Vector2{200.0f, -40.0f}, getEnemystats("fighter"), makeBehavior("dive")));
-    creator_(std::make_unique<Enemy>(Vector2{400.0f, -40.0f}, getEnemystats("bomber"), makeBehavior("sin")));
+    // creator_(std::make_unique<Enemy>(Vector2{100.0f, -40.0f}, getEnemystats("fighter"), makeBehavior("straight")));
+    // creator_(std::make_unique<Enemy>(Vector2{200.0f, -40.0f}, getEnemystats("fighter"), makeBehavior("dive")));
+    //creator_(std::make_unique<Enemy>(Vector2{400.0f, -40.0f}, getEnemystats("bomber"), makeBehavior("sin")));
 }
 
 void Game::updateAll(float dt){
@@ -53,6 +57,7 @@ void Game::run(){
     
     while(!WindowShouldClose()){
         float dt = GetFrameTime();
+        createWaves(dt);
         updateAll(dt);
         collideWithPlayer();
         collideObjects();
@@ -128,4 +133,20 @@ void Game::addScore(){
     );
 
     score_+=accumulation;
+}
+
+void Game::createWaves(float dt){
+    level_time_ += dt;
+    while(next_wave_ < waves_.size() && next_wave_ <= level_time_){
+        EnemyWave const& wave = waves_[next_wave_];
+        for(int i=0; i<wave.count; i++){
+            float x_coord = cfg::screen_width * (i+1) / static_cast<float>(wave.count + 1);
+            creator_(std::make_unique<Enemy>(
+                Vector2{x_coord, -40.0f},
+                getEnemystats(wave.type),
+                makeBehavior(wave.behavior)
+            ));
+        }
+        next_wave_++;
+    }
 }

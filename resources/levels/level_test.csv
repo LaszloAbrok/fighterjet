@@ -1,0 +1,7 @@
+time,type,count,behavior
+1.0,fighter,2,straight
+3.0,fighter,4,straight
+5.0,fighter,2,dive
+8.0,bomber,1,sin
+14.0,fighter,4,straight
+16.0,bomber,2,sin
