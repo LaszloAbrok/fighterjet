@@ -9,6 +9,8 @@
 #include "powerup.h"
 #include <cctype>
 
+
+
 Game::Game(std::string const& level_file): window_{
     Window(cfg::screen_width,
     cfg::screen_height,
@@ -27,6 +29,10 @@ Game::Game(std::string const& level_file): window_{
     // creator_(std::make_unique<Enemy>(Vector2{100.0f, -40.0f}, getEnemystats("fighter"), makeBehavior("straight")));
     // creator_(std::make_unique<Enemy>(Vector2{200.0f, -40.0f}, getEnemystats("fighter"), makeBehavior("dive")));
     //creator_(std::make_unique<Enemy>(Vector2{400.0f, -40.0f}, getEnemystats("bomber"), makeBehavior("sin")));
+
+    textures_.emplace("fighter", GameTexture{cfg::texture_dir_fighter});
+    textures_.emplace("bomber", GameTexture{cfg::texture_dir_bomber});
+    textures_.emplace("powerup", GameTexture{cfg::texture_dir_powerup});
 }
 
 void Game::updateAll(float dt){
@@ -158,13 +164,15 @@ void Game::createWaves(float dt){
             if(wave.type == "powerup"){
                 creator_(std::make_unique<PowerUp>(
                     calculated_position,
-                    makeWeapon(wave.behavior)
+                    makeWeapon(wave.behavior),
+                    textures_.at("powerup")
                 ));
             }else{
                 creator_(std::make_unique<Enemy>(
                     calculated_position,
                     getEnemystats(wave.type),
-                    makeBehavior(wave.behavior)
+                    makeBehavior(wave.behavior),
+                    textures_.at(wave.type)
                 ));
             }
         }

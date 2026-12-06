@@ -29,4 +29,9 @@ namespace cfg{
     inline constexpr float enemy_fire_cooldown = 1.5;
     inline constexpr float enemy_bullet_speed = 280;
     inline constexpr char const* high_score_file_path = "resources/highscores.csv";
+    inline constexpr char const* texture_dir_fighter = "resources/textures/fighter.png";
+    inline constexpr char const* texture_dir_bomber = "resources/textures/bomber.png";
+    inline constexpr char const* texture_dir_powerup = "resources/textures/powerup.png";
+    inline constexpr char const* texture_dir_player = "resources/textures/player.png";
+
 }

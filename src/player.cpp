@@ -12,7 +12,8 @@ GameObject{
     Hostility::Player,
 },
     cooldown_{0.0f},
-    weapon_{makeWeapon("single")}
+    weapon_{makeWeapon("single")},
+    tex_{cfg::texture_dir_player}
 {};
 
 void Player::update(float dt, Creator const& create){
@@ -39,10 +40,13 @@ void Player::update(float dt, Creator const& create){
 }
 
 void Player::draw() const{
+    /*
     Vector2 top{position_.x + size_.x / 2, position_.y};
     Vector2 bottom_left{position_.x, position_.y + size_.y};
     Vector2 bottom_right{position_.x + size_.x, position_.y + size_.y};
     DrawTriangle(top, bottom_left, bottom_right, BLUE);
+    */
+   tex_.draw(position_);
 }
 
 void Player::setWeapon(Weapon weapon){

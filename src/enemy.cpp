@@ -3,11 +3,15 @@
 #include "bullet.h"
 #include <utility>
 
-Enemy::Enemy(Vector2 position, EnemyStats const& stats, Behavior behavior): GameObject{position, stats.size_, stats.healtpoints_, Hostility::Enemy},
+Enemy::Enemy(Vector2 position, EnemyStats const& stats, Behavior behavior, GameTexture const& texture): GameObject{position, stats.size_, stats.healtpoints_, Hostility::Enemy},
     behavior_{std::move(behavior)},
     time_{0.0f},
     points_{stats.points},
-    color_{stats.color_},
+    
+    
+    /*color_{stats.color_},*/
+    
+    tex_{texture},
     fire_cooldown{cfg::enemy_fire_cooldown}
 {}
 
@@ -26,7 +30,8 @@ void Enemy::update(float dt, Creator const& creator) {
 }
 
 void Enemy::draw() const {
-    DrawRectangleV(position_, size_, color_);
+    // DrawRectangleV(position_, size_, color_);
+    tex_.draw(position_);
 }
 
 int Enemy::score() const{

@@ -6,12 +6,12 @@
 #include <stdexcept>
 #include "gameobject.h"
 #include "behaviour.h"
-#include "enemy.h"
+#include "gametexture.h"
 
 struct EnemyStats{
     int healtpoints_;
     Vector2 size_;
-    Color color_;
+    Color color_; // delete with everything else colored
     int points;
 };
 
@@ -23,11 +23,13 @@ class Enemy: public GameObject{
     Behavior behavior_;
     float time_;
     int points_;
-    Color color_;
+    // Color color_;
+    GameTexture const& tex_;
     float fire_cooldown;
+    
 
     public:
-    Enemy(Vector2 position, EnemyStats const& stats, Behavior behavior);
+    Enemy(Vector2 position, EnemyStats const& stats, Behavior behavior, GameTexture const& texture);
     void update(float dt, Creator const&) override;
     void draw() const override;
     int score() const override;

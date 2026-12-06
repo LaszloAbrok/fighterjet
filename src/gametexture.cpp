@@ -1,0 +1,37 @@
+#include "gametexture.h"
+#include <stdexcept>
+
+GameTexture::GameTexture(std::string const& path):
+    tex_{LoadTexture(path.c_str())}
+{
+    if(tex_.id == 0){
+        throw std::runtime_error("Could not load texture from: " + path);
+    }
+}
+
+
+GameTexture::~GameTexture(){
+    if(tex_.id!=0){
+        UnloadTexture(tex_);
+    }
+}
+
+GameTexture::GameTexture(GameTexture&& other) noexcept:
+tex_(other.tex_){
+    other.tex_.id=0;
+}
+
+GameTexture& GameTexture::operator=(GameTexture&& other) noexcept{
+   if(this!=&other){
+        if(tex_.id!=0){
+            UnloadTexture(tex_);
+        }
+        tex_ = other.tex_;
+        other.tex_.id=0;
+    } 
+    return *this;
+}
+
+void GameTexture::draw(Vector2 position)const{
+    DrawTextureV(tex_, position, WHITE);
+}

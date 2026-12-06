@@ -7,12 +7,16 @@
 #include "player.h"
 #include "level.h"
 #include "highscores.h"
+#include "gametexture.h"
+#include <map>
+#include <string>
 
 class Game{
     
     private:
 
     Window window_;
+    std::map<std::string, GameTexture> textures_;
     Player player_;
     std::vector<std::unique_ptr<GameObject>> objects_;
     std::vector<std::unique_ptr<GameObject>> pendings_; // objects wait here till it is safe
