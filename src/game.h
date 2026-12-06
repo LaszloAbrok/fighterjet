@@ -21,6 +21,13 @@ class Game{
     std::size_t next_wave_;
     float level_time_;
 
+    enum class State{
+        Play,
+        End,
+    };
+
+    State state_;
+
     void updateAll(float dt);
     void draw() const;
     void removeDead();
@@ -29,6 +36,8 @@ class Game{
     void collideObjects();
     void addScore();
     void createWaves(float dt);
+    bool isGameOver() const;
+    void drawEnd() const;
 
     public:
 

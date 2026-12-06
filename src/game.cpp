@@ -18,7 +18,8 @@ Game::Game(std::string const& level_file): window_{
     score_{0},
     waves_{loadMap(level_file)},
     next_wave_{0},
-    level_time_{0.0f}
+    level_time_{0.0f},
+    state_{State::Play}
 {
 
     // Test
@@ -55,19 +56,25 @@ void Game::removeDead(){
 }
 
 void Game::run(){
-    
+
     while(!WindowShouldClose()){
-        float dt = GetFrameTime();
-        createWaves(dt);
-        updateAll(dt);
-        collideWithPlayer();
-        collideObjects();
-        addScore();
-        addPendings();
-        removeDead();
-        draw();
+        if(state_ == State::Play){
+            float dt = GetFrameTime();
+            createWaves(dt);
+            updateAll(dt);
+            collideWithPlayer();
+            collideObjects();
+            addScore();
+            addPendings();
+            removeDead();
+            if(isGameOver()){
+                state_ = State::End;
+            }
+            draw();
+        }else if(state_ == State::End){
+            drawEnd();
+        }
     }
-    
 }
 
 void Game::draw() const{
@@ -158,4 +165,39 @@ void Game::createWaves(float dt){
         }
         next_wave_++;
     }
+}
+
+bool Game::isGameOver() const{
+    if(player_.isDead() ||
+    
+    (next_wave_ == waves_.size() &&
+        std::none_of(objects_.begin(), objects_.end(),
+            [](std::unique_ptr<GameObject> const& object){
+                if(object->getHostility() == Hostility::Enemy){
+                    return true;
+                }
+                return false;
+            }
+        )
+    )
+    
+    ){
+        return true;
+    }else{
+        return false;
+    }
+}
+
+void Game::drawEnd() const{
+    BeginDrawing();
+    if(player_.isDead()){
+        DrawText("YOU LOST!!!", 180, 300, 40, RED);
+        DrawText(("Score: " + std::to_string(score_)).c_str(),
+        180, 360, 30, BLACK);
+    }else{
+        DrawText("YOU WON!!!", 180, 300, 40, DARKGREEN);
+        DrawText(("Score: " + std::to_string(score_)).c_str(),
+        180, 360, 30, BLACK);
+    }
+    EndDrawing();
 }

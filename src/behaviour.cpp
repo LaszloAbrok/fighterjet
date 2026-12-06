@@ -21,7 +21,7 @@ Behavior makeBehavior(std::string const& name){
         },
         {"sin",
             [](float t){
-                return Vector2{0.0f, cfg::enemy_speed + cfg::dive_accel * t};
+                return Vector2{cfg::zigzag_amplitude * std::sin(cfg::zigzag_freq*t), cfg::enemy_speed};
             }
         }
     };
