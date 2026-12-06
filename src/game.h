@@ -6,6 +6,7 @@
 #include <memory>
 #include "player.h"
 #include "level.h"
+#include "highscores.h"
 
 class Game{
     
@@ -24,9 +25,12 @@ class Game{
     enum class State{
         Play,
         End,
+        EnterName,
     };
 
     State state_;
+    std::string player_name_;
+    std::vector<HighScoreEntry> high_scores_;
 
     void updateAll(float dt);
     void draw() const;
@@ -38,6 +42,10 @@ class Game{
     void createWaves(float dt);
     bool isGameOver() const;
     void drawEnd() const;
+    void endGame();
+    void readName();
+    void drawHighScores();
+    void drawNameInput() const;
 
     public:
 

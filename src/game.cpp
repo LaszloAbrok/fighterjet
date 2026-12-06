@@ -7,6 +7,7 @@
 #include "enemy.h"
 #include "level.h"
 #include "powerup.h"
+#include <cctype>
 
 Game::Game(std::string const& level_file): window_{
     Window(cfg::screen_width,
@@ -19,7 +20,7 @@ Game::Game(std::string const& level_file): window_{
     waves_{loadMap(level_file)},
     next_wave_{0},
     level_time_{0.0f},
-    state_{State::Play}
+    state_{State::EnterName}
 {
 
     // Test
@@ -69,10 +70,14 @@ void Game::run(){
             removeDead();
             if(isGameOver()){
                 state_ = State::End;
+                endGame();
             }
             draw();
         }else if(state_ == State::End){
             drawEnd();
+        }else if(state_ == State::EnterName){
+            readName();
+            drawNameInput();
         }
     }
 }
@@ -190,14 +195,66 @@ bool Game::isGameOver() const{
 
 void Game::drawEnd() const{
     BeginDrawing();
+    ClearBackground(BEIGE);
     if(player_.isDead()){
-        DrawText("YOU LOST!!!", 180, 300, 40, RED);
+        DrawText("YOU LOST!!!", 180, 200, 40, RED);
         DrawText(("Score: " + std::to_string(score_)).c_str(),
-        180, 360, 30, BLACK);
+        180, 260, 30, BLACK);
     }else{
-        DrawText("YOU WON!!!", 180, 300, 40, DARKGREEN);
+        DrawText("YOU WON!!!", 180, 200, 40, DARKGREEN);
         DrawText(("Score: " + std::to_string(score_)).c_str(),
-        180, 360, 30, BLACK);
+        180, 260, 30, BLACK);
+    }
+    int y = 340;
+    for(HighScoreEntry const& entry : high_scores_){
+        DrawText((entry.name + " " + std::to_string(entry.score)).c_str(), 50, y, 20, BLACK);
+        y +=25;
     }
     EndDrawing();
+}
+
+void Game::readName(){
+    int key = GetCharPressed();
+    while(key > 0){
+        if(std::isalnum(key) && player_name_.size() < 10){
+            player_name_.push_back(static_cast<char>(key));          
+        }
+        key = GetCharPressed();
+    }
+
+    if(IsKeyPressed(KEY_BACKSPACE) && !player_name_.empty()){
+        player_name_.pop_back();
+    }
+
+    if(IsKeyPressed(KEY_ENTER) && !player_name_.empty()){
+        state_ = State::Play;        
+    }
+
+}
+
+void Game::drawNameInput() const{
+    BeginDrawing();
+    ClearBackground(BEIGE);
+    DrawText("Enter your name:",180,300,20,BLACK);
+    DrawText((player_name_+"|").c_str(),180,340,35,BLUE);
+    EndDrawing();
+}
+
+void Game::endGame(){
+    high_scores_ = loadHighScores(cfg::high_score_file_path);
+    
+    HighScoreEntry new_entry{player_name_, score_};
+    high_scores_.push_back(new_entry);    
+    
+     std::sort(high_scores_.begin(), high_scores_.end(),
+     [](HighScoreEntry const& a, HighScoreEntry const& b){
+        return a.score > b.score;
+     });
+
+     // Always storing the top 10
+     if(high_scores_.size() > 10){
+        high_scores_.resize(10);
+     }
+
+     persistScores(cfg::high_score_file_path, high_scores_);
 }

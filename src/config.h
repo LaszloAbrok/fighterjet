@@ -28,4 +28,5 @@ namespace cfg{
     inline constexpr float powerup_speed = 100.0;
     inline constexpr float enemy_fire_cooldown = 1.5;
     inline constexpr float enemy_bullet_speed = 280;
+    inline constexpr char const* high_score_file_path = "resources/highscores.csv";
 }
