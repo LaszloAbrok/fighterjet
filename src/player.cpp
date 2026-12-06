@@ -9,9 +9,10 @@ GameObject{
     (cfg::screen_height - cfg::player_size.y-cfg::player_bottom_margin)},
     cfg::player_size,
     cfg::player_health_points,
-    Hostility::Player
+    Hostility::Player,
 },
-    cooldown_{0.0f}
+    cooldown_{0.0f},
+    weapon_{makeWeapon("single")}
 {};
 
 void Player::update(float dt, Creator const& create){
@@ -31,7 +32,8 @@ void Player::update(float dt, Creator const& create){
         float tip_x = position_.x + size_.x / 2 - cfg::bullet_size.x / 2;
         float tip_y = position_.y - cfg::bullet_size.y;
         Vector2 tip{tip_x,tip_y};
-        create(std::make_unique<Bullet>(tip, Vector2{0.0f, -cfg::player_bullet_speed}, Hostility::Player));
+        // create(std::make_unique<Bullet>(tip, Vector2{0.0f, -cfg::player_bullet_speed}, Hostility::Player));
+        weapon_(tip, create);
         cooldown_ = cfg::fire_cooldown;
     }
 }
@@ -41,4 +43,8 @@ void Player::draw() const{
     Vector2 bottom_left{position_.x, position_.y + size_.y};
     Vector2 bottom_right{position_.x + size_.x, position_.y + size_.y};
     DrawTriangle(top, bottom_left, bottom_right, BLUE);
+}
+
+void Player::setWeapon(Weapon weapon){
+    weapon_ = std::move(weapon);
 }

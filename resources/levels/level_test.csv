@@ -1,7 +1,9 @@
 time,type,count,behavior
 1.0,fighter,2,straight
 3.0,fighter,4,straight
+4.0,powerup,1,double
 5.0,fighter,2,dive
 8.0,bomber,1,sin
+11.0,powerup,1,spread
 14.0,fighter,4,straight
 16.0,bomber,2,sin

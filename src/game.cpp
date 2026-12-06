@@ -6,6 +6,7 @@
 #include <string>
 #include "enemy.h"
 #include "level.h"
+#include "powerup.h"
 
 Game::Game(std::string const& level_file): window_{
     Window(cfg::screen_width,
@@ -137,15 +138,23 @@ void Game::addScore(){
 
 void Game::createWaves(float dt){
     level_time_ += dt;
-    while(next_wave_ < waves_.size() && next_wave_ <= level_time_){
+    while(next_wave_ < waves_.size() && waves_[next_wave_].time <= level_time_){
         EnemyWave const& wave = waves_[next_wave_];
         for(int i=0; i<wave.count; i++){
             float x_coord = cfg::screen_width * (i+1) / static_cast<float>(wave.count + 1);
-            creator_(std::make_unique<Enemy>(
-                Vector2{x_coord, -40.0f},
-                getEnemystats(wave.type),
-                makeBehavior(wave.behavior)
-            ));
+            Vector2 calculated_position{x_coord, -40.0f} ; 
+            if(wave.type == "powerup"){
+                creator_(std::make_unique<PowerUp>(
+                    calculated_position,
+                    makeWeapon(wave.behavior)
+                ));
+            }else{
+                creator_(std::make_unique<Enemy>(
+                    calculated_position,
+                    getEnemystats(wave.type),
+                    makeBehavior(wave.behavior)
+                ));
+            }
         }
         next_wave_++;
     }
