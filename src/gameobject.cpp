@@ -41,3 +41,7 @@ bool GameObject::isOutOfWindow() const{
 Hostility GameObject::getHostility() const{
     return hostility_;
 }
+
+int GameObject::getHealthPoints() const{
+    return health_points_;
+}

@@ -41,4 +41,5 @@ class GameObject{
     bool isOutOfWindow() const;
     void takeDamage(int damage_points);
     Hostility getHostility() const;
+    int getHealthPoints() const;
 };

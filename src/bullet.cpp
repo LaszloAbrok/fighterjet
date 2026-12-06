@@ -1,5 +1,6 @@
 #include "bullet.h"
 #include "config.h"
+#include "player.h"
 
 Bullet::Bullet(Vector2 position, Vector2 velocity, Hostility hostility):
 GameObject{position, cfg::bullet_size, cfg::bullet_health_points, hostility}, velocity_(velocity)
@@ -17,4 +18,9 @@ void Bullet::draw() const{
     }
 }
 
-// void Bullet::onCollideWithPlayer(Player&){}
+void Bullet::onCollideWithPlayer(Player& p){
+    if(getHostility() == Hostility::Enemy){
+        p.takeDamage(1.0f);
+        destroy();
+    }
+}

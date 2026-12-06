@@ -17,4 +17,10 @@ namespace cfg{
     inline constexpr float player_bullet_speed = 500.0f;
     inline constexpr int player_health_points = 3;
     inline constexpr float player_bottom_margin = 20.0f;
+    inline constexpr float enemy_speed = 40.0f;
+    inline constexpr float zigzag_amplitude = 180.0f;
+    inline constexpr float zigzag_freq = 2.0f;
+    inline constexpr float dive_accel = 30.0f;
+    inline constexpr Vector2 enemy_fighter_size{40.0f, 40.0f};
+    inline constexpr Vector2 enemy_bomber_size{60.0f, 60.0f};
 }

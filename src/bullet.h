@@ -11,8 +11,8 @@ class Bullet: public GameObject{
     public:
 
     Bullet(Vector2 position, Vector2 velocity, Hostility hostility);
-    void update(float dt, Creator const&);
-    void draw() const;
-    // void onCollideWithPlayer(Player&);
+    void update(float dt, Creator const&) override;
+    void draw() const override;
+    void onCollideWithPlayer(Player&) override;
 
 };
